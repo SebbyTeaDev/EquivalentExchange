@@ -1,0 +1,301 @@
+---
+description: Project overview, game concept, and core systems for Equivalent Exchange
+alwaysApply: true
+---
+
+# Project Overview - Equivalent Exchange
+
+## Game Concept
+
+Equivalent Exchange is a game that gamifies automation, infrastructure, APIs, and modern data management through the lens of alchemy. Players master the arts of equivalent exchange as they progress through increasingly intricate challenges, transforming data through alchemical processes in a mystical medieval setting.
+
+### Core Philosophy
+
+> "In alchemy, nothing is created or destroyed - only transformed. The same is true of data."
+
+This philosophy guides every aspect of the game:
+- Data flows and transforms, never disappears
+- Every transformation has a cost (time, complexity, resources)
+- Mastery comes from understanding transformation principles
+- Elegant solutions are rewarded over brute force
+
+### Game Pillars
+
+1. **ETL as Core Mechanic**: Every gameplay loop revolves around Extract, Transform, Load
+2. **Alchemy Theme Integration**: Technical concepts reimagined as alchemical processes
+3. **Progressive Mastery**: Start simple, unlock complex alchemy arts
+4. **Satisfying Feedback**: Balatro-inspired visual and audio effects
+5. **3D Alchemy Room**: Work within a 3D room with multiple 2D-esque views
+
+## Core Gameplay Loop
+
+### Main Cycle
+
+1. **Receive Request**: Alchemy request arrives from town/area
+2. **Analyze Requirements**: Understand data sources and transformations needed
+3. **Library Nook**: Navigate to review database schemas and documentation
+4. **Alchemy Corner**: Build transformation flow by placing and connecting runes
+5. **Execute**: Run transformation and validate results
+6. **Submit**: Deliver results to requester
+7. **Feedback**: Receive rewards, experience, and progression
+
+### ETL Phases
+
+#### Extract Phase
+- Pull data from sources (database tables, APIs, files)
+- Identify and access data sources
+- Validate source availability
+- Extract with optional filtering
+
+#### Transform Phase
+- Apply transformations using runes (functions)
+- Combine runes in chains
+- Visual flow building in Alchemy Corner
+- Real-time preview of results
+- Validation and error handling
+
+#### Load Phase
+- Deliver transformed data to requester
+- Format validation
+- Quality checks (accuracy, format, completeness)
+- Success/failure feedback with Balatro-style effects
+
+## Key Systems
+
+### Database System
+- **Purpose**: In-memory database with table structures
+- **Location**: `scripts/core/database.gd`, `database_table.gd`
+- **Features**:
+  - Table definitions with columns and types
+  - Row insertion and querying
+  - Join operations
+  - Sample data generation
+- **Default Database**: Alchemic database with ingredients, transactions, recipes, etc.
+
+### ETL Engine
+- **Purpose**: Execute transformation chains
+- **Location**: `scripts/core/etl_engine.gd`
+- **Components**:
+  - Rune system (functions: Extract, Filter, Sort, Select, Aggregate, Join, Transform, Load)
+  - Transformation chain execution
+  - Data flow processing
+  - Result validation
+
+### Request System
+- **Purpose**: Generate, manage, and evaluate alchemy requests
+- **Location**: `scripts/core/request*.gd`
+- **Components**:
+  - Request generation with difficulty scaling
+  - Request validation
+  - Solution evaluation
+  - Quality scoring (accuracy, format, completeness)
+  - Reward calculation (gold, experience, reputation)
+
+### Flow System (N8N-like)
+- **Purpose**: Visual flow representation with JSON serialization
+- **Location**: `scripts/core/flow.gd`, `flow_node.gd`
+- **Features**:
+  - Node-based flow structure
+  - Connection system
+  - JSON save/load
+  - Conversion to transformation chains
+
+### Room Navigation System
+- **Purpose**: Navigate between different room views
+- **Location**: `scripts/room/room_manager.gd`
+- **Views**:
+  - **Central Area**: Request board and navigation hub
+  - **Library Nook**: Schema browsing and documentation
+  - **Alchemy Corner**: Transformation workspace
+
+## Rune System
+
+### Rune Types
+
+- **EXTRACT**: Extract data from source (database table, API, file)
+- **FILTER**: Filter rows by condition (WHERE clause equivalent)
+- **SORT**: Sort data by column (ORDER BY equivalent)
+- **SELECT**: Select specific columns (column projection)
+- **AGGREGATE**: SUM, COUNT, AVG, MIN, MAX, GROUP_BY operations
+- **JOIN**: Join multiple tables (INNER, LEFT, RIGHT, FULL OUTER)
+- **TRANSFORM**: Data type conversions and calculations
+- **LOAD**: Load results to destination
+
+### Visual Flow Building
+- Drag-and-drop rune placement
+- Visual connections between runes
+- Pan and zoom canvas
+- JSON-based flow serialization
+- Save/load flows
+
+## Request System
+
+### Request Types
+- **Main Requests**: Primary gameplay challenges
+- **Side Tasks**: Optional optimization or skill challenges
+- **Practice Requests**: Tutorial-friendly requests
+- **Optimization Challenges**: Performance-focused tasks
+
+### Difficulty Scaling
+- Based on player level
+- Alchemy art complexity
+- Number of tables involved
+- Transformation complexity
+- Data volume
+
+### Request Categories
+- **Town Requests**: Beginner-friendly, tutorial-oriented
+- **Merchant Requests**: Economic data, transactions
+- **Scholar Requests**: Complex analysis, research data
+- **Noble Requests**: High-stakes, complex transformations
+- **Guild Requests**: Multi-step processes, automation
+
+### Quality Scoring
+- **Accuracy**: Data correctness (0-100%)
+- **Format**: Output format matching (0-100%)
+- **Completeness**: Required fields present (0-100%)
+- **Overall Quality**: Weighted average of all scores
+
+## Progression System
+
+### Experience and Levels
+- Earn experience from completing requests
+- Level up to unlock new content
+- Difficulty scales with level
+
+### Alchemy Arts
+- Progressive unlock system
+- Each art represents different automation/infrastructure concepts
+- Examples: Basic Synthesis, Network Weaving, Storage Alchemy, Process Orchestration
+
+### Rewards
+- **Gold**: Currency for upgrades/purchases
+- **Experience**: Level progression
+- **Reputation**: Unlocks new request types and sources
+
+### Daily Cycle
+- Requests generated daily
+- Day management system
+- Request scheduling
+
+## UI/UX Overview
+
+### 3D Alchemy Room
+- 3D environment with 2D-esque gameplay
+- Smooth camera transitions between views
+- Orthographic views for gameplay areas
+
+### Room Views
+
+#### Central Area
+- Request board showing active requests
+- Navigation to other areas
+- Progress display
+- Quick access menu
+
+#### Library Nook
+- Database schema browser
+- Table structure viewer
+- Documentation browser
+- Sample data preview
+- Relationship diagrams
+
+#### Alchemy Corner
+- Interactive workspace canvas
+- Rune palette sidebar
+- Drag-and-drop rune placement
+- Visual flow connections
+- Preview panel
+- Save/load flow buttons
+
+### Visual Style
+- **Aesthetic**: Nostalgic retro pixel art with Balatro-inspired effects
+- **Color Themes**: Each rune type has unique color styling
+- **Effects**: Screen shake, particle bursts, glow effects, card animations
+
+## Target Player Experience
+
+### For Technical Players
+- Recognition of real-world concepts in a game context
+- Creative problem-solving with familiar tools
+- Satisfaction from elegant solutions
+
+### For Non-Technical Players
+- Learn data management concepts naturally
+- Enjoy the alchemy theme and visual style
+- Feel accomplished solving increasingly complex puzzles
+
+### For All Players
+- Satisfying gameplay loop with clear progression
+- Beautiful retro aesthetic with modern effects
+- Engaging challenge that scales with skill
+
+## Design Principles
+
+### Clarity Over Complexity
+- Complex technical concepts presented in intuitive, visual ways
+- Clear feedback on success and failure
+- Progressive disclosure of mechanics
+
+### Learning Through Play
+- Real-world ETL concepts learned naturally through gameplay
+- No prior technical knowledge required
+- Concepts build upon each other logically
+
+### Visual Satisfaction
+- Every action has meaningful feedback
+- Balatro-inspired effects make interactions feel good
+- Retro pixel art with modern polish
+
+### Modular Systems
+- Each system (ETL phases, room views, arts) can be expanded independently
+- Foundation supports future content additions
+- Config-driven design for easy iteration
+
+## Current Implementation Status
+
+### Implemented ✅
+- Database system with tables and queries
+- ETL engine with all rune types
+- Request generation and evaluation
+- Flow system with JSON serialization
+- Room navigation and UI systems
+- Rune cards with drag-and-drop
+- Workspace canvas with pan/zoom
+
+### In Progress 🟡
+- Visual polish and effects
+- Balatro-style feedback
+- 3D room rendering
+
+### Planned ❌
+- API data sources
+- File data sources
+- Advanced transformation runes
+- Alchemy arts unlock system
+- Persistent save/load
+
+## Future Expansion
+
+### Short Term
+- Complete Balatro-style effects
+- Enhanced visual polish
+- More rune types
+- Additional request types
+
+### Medium Term
+- 3D room rendering
+- API data sources
+- File data sources
+- Advanced transformation runes
+
+### Long Term
+- Multi-player features
+- Custom request creation
+- Modding support
+- Additional alchemy arts
+- Expanded progression system
+
+---
+
+*This overview provides the foundation for understanding Equivalent Exchange's design and implementation. Refer to detailed design documents in `docs/` for specific system specifications.*

@@ -1,0 +1,153 @@
+---
+description: Tech stack and engine configuration for Equivalent Exchange
+alwaysApply: true
+---
+
+# Tech Stack - Equivalent Exchange
+
+## Engine and Language
+
+### Godot Engine
+- **Version**: 4.5.x
+- **Rendering**: 2D with 3D effects
+- **Rendering Backend**: Forward Plus (Forward+)
+- **Pixel Perfect**: Enabled
+  - `textures/canvas_textures/default_texture_filter=0` (nearest neighbor)
+  - `2d/snap/snap_2d_transforms_to_pixel=true`
+  - `2d/snap/snap_2d_vertices_to_pixel=true`
+
+### Primary Language
+- **GDScript**: Primary scripting language
+- **Type System**: Static typing with type hints
+- **Class System**: Native class_name support
+
+### Platform Targets
+- Desktop: Windows, Linux, macOS
+- Window Size: 1280x720
+- Aspect Mode: Expand
+
+## Project Configuration
+
+### Main Scene
+- **Entry Point**: `res://scenes/Game.tscn`
+- **Autoload**: `GameManager` (`scripts/autoload/GameManager.gd`)
+
+### Project Structure
+```
+EquivalentExchange/
+├── project.godot              # Godot project configuration
+├── scenes/                     # All game scenes
+│   ├── Game.tscn              # Main game scene
+│   └── ui/                    # UI scenes
+├── scripts/                    # All GDScript files
+│   ├── autoload/              # Singleton scripts
+│   ├── core/                   # Core game systems
+│   ├── data/                   # Data generation
+│   ├── room/                   # Room navigation
+│   └── ui/                     # UI scripts
+├── docs/                       # Documentation
+└── assets/                     # Game assets (future)
+```
+
+## Core Technologies
+
+### Data Structures
+- **In-Memory Database**: Dictionary-based table system
+- **RefCounted Classes**: For data classes (Rune, Request, Flow, FlowNode)
+- **Typed Arrays**: `Array[String]`, `Array[Rune]`, `Array[Dictionary]`
+- **Dictionaries**: For parameters, metadata, configurations
+
+### Serialization
+- **JSON**: For flow save/load (N8N-like format)
+- **Godot's JSON**: `JSON.new()` for parsing
+
+### UI Framework
+- **Control Nodes**: Primary UI system
+- **CanvasLayer**: For UI overlays
+- **VBoxContainer/HBoxContainer**: Layout management
+- **Panel**: Card-like UI elements
+- **Label**: Text display with autowrap
+
+### Rendering
+- **2D Rendering**: Primary rendering mode
+- **3D Space**: For room atmosphere (future)
+- **Particles**: Godot's Particle2D system
+- **Shaders**: For effects (future)
+
+## Dependencies
+
+### Built-in Godot Systems
+- **SceneTree**: Scene management
+- **Input**: Input handling
+- **Tween**: Animation system
+- **Timer**: Time-based events
+- **Signal System**: Event communication
+
+### No External Dependencies
+- Pure GDScript implementation
+- No external plugins required
+- Uses only Godot built-in features
+
+## Development Tools
+
+### Editor
+- **Godot Editor**: 4.5.x
+- **Scene Editor**: For UI and game scenes
+- **Script Editor**: Built-in GDScript editor
+
+### Debugging
+- **Print Statements**: `print()`, `push_error()`
+- **Godot Debugger**: Built-in debugging tools
+- **Console Output**: For testing without UI
+
+## Code Organization
+
+### Script Locations
+- **Core Systems**: `scripts/core/`
+- **UI Components**: `scripts/ui/`
+- **Room System**: `scripts/room/`
+- **Data Generation**: `scripts/data/`
+- **Autoloads**: `scripts/autoload/`
+
+### Scene Organization
+- **UI Scenes**: `scenes/ui/`
+- **Room Scenes**: `scenes/room/` (future)
+- **Main Scene**: `scenes/Game.tscn`
+
+## Performance Considerations
+
+### Optimization Settings
+- Pixel-perfect rendering for retro aesthetic
+- Efficient data structures (Dictionaries, Arrays)
+- Object pooling (future)
+- Particle system optimization
+
+### Memory Management
+- RefCounted classes for automatic cleanup
+- Proper signal disconnection
+- Scene tree cleanup
+
+## Version Compatibility
+
+### Required Features
+- Godot 4.5.x minimum
+- GDScript static typing
+- Class name support
+- RefCounted classes
+
+### Not Used
+- GDExtension
+- C# support
+- External plugins
+
+## Build Configuration
+
+### Export Settings (Future)
+- Desktop platforms
+- Pixel-perfect rendering maintained
+- Window resizing options
+- Fullscreen support
+
+---
+
+*This tech stack is designed for a 2D game with retro pixel art aesthetics, using only Godot's built-in features.*

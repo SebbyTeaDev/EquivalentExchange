@@ -1,0 +1,56 @@
+[gd_scene load_steps=2 format=3 uid="uid://db6vcw6ittcbn"]
+
+[ext_resource type="Script" path="res://scripts/ui/rune_card.gd" id="1_1"]
+
+[node name="RuneCard" type="Control"]
+layout_mode = 3
+size = Vector2i(180, 120)
+script = ExtResource("1_1")
+
+[node name="GlowEffect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.42, 0.27, 0.76, 0)
+
+[node name="CardPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CardPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+
+[node name="IconLabel" type="Label" parent="CardPanel/VBox"]
+layout_mode = 2
+text = "✨"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="CardPanel/VBox"]
+layout_mode = 2
+text = "Rune Name"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DescriptionLabel" type="Label" parent="CardPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Description"
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_contents = true
+
